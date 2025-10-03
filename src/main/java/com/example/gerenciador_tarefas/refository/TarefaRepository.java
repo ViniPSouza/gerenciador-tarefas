@@ -1,12 +1,12 @@
 package com.example.gerenciador_tarefas.refository;
 
-import com.example.gerenciador_tarefas.model.tarefa;
+import com.example.gerenciador_tarefas.model.Tarefa;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface TarefaRepository extends JpaRepository<tarefa, Long> {
-    List<tarefa> findByConcluida(boolean concluida);
-    List<tarefa> findByTituloContainigIgnorCase(String titulo);
-    List<tarefa> findbyOrderByDataCriacaoDesc();
+public interface TarefaRepository extends JpaRepository<Tarefa, Long> {
+    List<Tarefa> findByConcluida(boolean concluida);
+    List<Tarefa> findByTituloContainigIgnorCase(String titulo);
+    List<Tarefa> findbyOrderByDataCriacaoDesc();
 }

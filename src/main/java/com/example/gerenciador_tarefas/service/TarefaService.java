@@ -14,12 +14,15 @@ public class TarefaService {
     @Autowired
     private TarefaRepository tarefaRepository;
 
-    public List<Tarefa> bucasrTodasTarefas() {
+    public List<Tarefa> buscarTodasTarefas() {
         return  tarefaRepository.findbyOrderByDataCriacaoDesc();
     }
 
     public Optional<Tarefa> buscarTarefaPorId(Long id){
         return tarefaRepository.findById(id);
+    }
+    public Tarefa criarTarefa(Tarefa tarefa){
+        return  tarefaRepository.save(tarefa);
     }
 
     public Tarefa atulizarTarefa(Long id, Tarefa detalhesTarefa){
@@ -37,16 +40,18 @@ public class TarefaService {
         tarefaRepository.delete(tarefa);
 
     }
-    public List<Tarefa> buscarTarefaPorConcluida(boolean concluida) {
+    public List<Tarefa> buscarTarefaPorConclusao(boolean concluida) {
         return tarefaRepository.findByConcluida(concluida);
     }
     public Tarefa marcarComoConclida(Long id) {
         Tarefa tarefa = tarefaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Tarafa não encontrada com id: + id")):
+                .orElseThrow(() -> new RuntimeException("Tarafa não encontrada com id: + id"));
         tarefa.setConcluida(true);
         return tarefaRepository.save(tarefa);
     }
     public List<Tarefa> buscarTarefaPorTitulo(String titulo) {
         return tarefaRepository.findByTituloContainigIgnorCase(titulo);
     }
+
+
 }
